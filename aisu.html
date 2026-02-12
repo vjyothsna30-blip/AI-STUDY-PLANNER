@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AI · study planner</title>
+    <!-- Google Font & Font Awesome for icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f9f3e8 0%, #fff3e6 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 1.5rem;
+            color: #2e1e0f;
+        }
+        .planner-card {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 245, 235, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 20px 35px -8px rgba(80, 40, 20, 0.15);
+            padding: 2.2rem 2.5rem;
+            border: 1px solid #ffddc4;
+        }
+
+        /* ===== HEADING SECTION ===== */
+        .hero-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+            border-bottom: 3px solid #ffb085;
+            padding-bottom: 1.2rem;
+        }
+        .hero-heading i {
+            font-size: 2.8rem;
+            color: #c4452c;
+            background: #ffe7db;
+            padding: 12px;
+            border-radius: 24px;
+        }
+        .hero-heading h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #4d2e1b;
+            text-shadow: 2px 2px 0 rgba(255, 215, 190, 0.4);
+        }
+        .hero-heading span {
+            background: #ff8a5c;
+            color: white;
+            font-size: 1rem;
+            padding: 6px 14px;
+            border-radius: 60px;
+            margin-left: 12px;
+            font-weight: 600;
+        }
+
+        /* ===== LOGIN PANEL ===== */
+        .login-section {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 2rem 1.8rem;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(160, 100, 60, 0.08);
+            border: 1px solid #ffd9bf;
+        }
+		
+		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7UrxmhSNzM_5-W6p2Ie3PxPsyDJhh6dEFAg&s"alt="My Image" width="200" height="200">
+		</body>
+        .login-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #613b20;
+            margin-bottom: 1.5rem;
+        }
+        .login-title i {
+            color: #ff6f42;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 20px;
+        }
+        .input-field {
+            flex: 1 1 200px;
+        }
+        .input-field label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #8f6b51;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .input-field i {
+            margin-right: 6px;
+            color: #c2714b;
+        }
+        .input-field input {
+            width: 100%;
+            padding: 14px 18px;
+            background: #fef7f2;
+            border: 1.8px solid #fad2b3;
+            border-radius: 44px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-field input:focus {
+            border-color: #ff7f4c;
+            background: white;
+            box-shadow: 0 0 0 4px #ffdccd;
+        }
+        .login-btn {
+            background: #ff7a45;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #ff9966;
+            box-shadow: 0 6px 0 #b3451e;
+            transform: translateY(0);
+        }
+        .login-btn:hover {
+            background: #ff6b32;
+            box-shadow: 0 4px 0 #b3451e;
+            transform: translateY(2px);
+        }
+        .login-message {
+            margin-top: 14px;
+            font-size: 0.95rem;
+            color: #9e5d3a;
+            font-weight: 500;
+        }
+
+        /* ===== DASHBOARD (after login) ===== */
+        .dashboard {
+            display: none; /* hidden initially, shown after login */
+            margin-top: 20px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1.1fr 1.9fr;
+            gap: 28px;
+        }
+        /* left panel – course & timetable, break */
+        .left-panel, .right-panel {
+            background: #fffcf7;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 8px 0 #e7c4aa;
+            border: 1px solid #ffd8be;
+        }
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #452812;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 7px solid #ff8855;
+            padding-left: 16px;
+        }
+        .course-selector {
+            background: #ffede3;
+            padding: 16px 20px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+        }
+        .course-selector label {
+            font-weight: 600;
+            color: #5a3a28;
+            display: block;
+            margin-bottom: 8px;
+        }
+        select {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 1.5px solid #ffb185;
+            background: white;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2e1e12;
+        }
+        .timetable-box {
+            background: #fef4ea;
+            border-radius: 18px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        .timetable-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eac2a6;
+        }
+        .timetable-item:last-child {
+            border-bottom: none;
+        }
+        .break-fix {
+            background: #ddeedf;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 18px;
+            border-left: 10px solid #44aa5e;
+        }
+        .break-fix h4 {
+            display: flex;
+            gap: 6px;
+            color: #1f5730;
+            font-weight: 700;
+        }
+        .break-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .break-btn {
+            background: #4caf7a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            border-bottom: 4px solid #1f5e3a;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .break-btn:active {
+            border-bottom-width: 2px;
+            transform: translateY(2px);
+        }
+        .break-display {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #215a3e;
+        }
+
+        /* right panel – AI summarizer + logical games */
+        .ai-summary-block {
+            background: #f5e7dc;
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #743f1e;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .summary-header i {
+            background: #a86448;
+            color: white;
+            padding: 8px;
+            border-radius: 18px;
+        }
+        #lessonInput {
+            width: 100%;
+            padding: 16px;
+            border-radius: 24px;
+            border: 2px solid #ddb6a2;
+            font-size: 0.95rem;
+            resize: vertical;
+            background: white;
+            margin: 10px 0 6px;
+        }
+        .summarize-btn {
+            background: #a86448;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 4px solid #5f3a2a;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+        .ai-explanation {
+            background: #fffaef;
+            padding: 16px;
+            border-radius: 16px;
+            border-left: 6px solid #c28462;
+            font-size: 0.98rem;
+            color: #342015;
+            line-height: 1.5;
+        }
+        .logical-games {
+            background: #eadfd2;
+            border-radius: 24px;
+            padding: 20px;
+        }
+        .game-box {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: #fff6e6;
+            padding: 14px;
+            border-radius: 18px;
+            margin-bottom: 12px;
+        }
+        .game-box button {
+            background: #bf7c5c;
+            border: none;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            border-bottom: 4px solid #714d38;
+            cursor: pointer;
+        }
+        .game-question {
+            font-weight: 600;
+            color: #4e301f;
+        }
+        .game-answer {
+            background: #a76b4f;
+            color: white;
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-weight: 600;
+        }
+        .footer-note {
+            margin-top: 30px;
+            text-align: center;
+            color: #9b7a64;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        i {
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="planner-card">
+        <!-- ***** 1. HEADING as you said: first heading ravali ***** -->
+        <div class="hero-heading">
+            <i class="fas fa-brain"></i>
+            <h1> AI Study Planner</h1>
+            <span>🧠 learn smart</span>
+        </div>
+
+        <!-- ***** 2. LOGIN PAGE: user name/email & password ***** -->
+        <div class="login-section" id="loginSection">
+            <div class="login-title">
+                <i class="fas fa-lock"></i>  login to your  dashboard
+            </div>
+            <div class="input-group">
+                <div class="input-field">
+                    <label><i class="fas fa-user"></i> username / email</label>
+                    <input type="text" id="usernameInput" placeholder="madhi@study.ai" value="madhi@study.ai">
+                </div>
+                <div class="input-field">
+                    <label><i class="fas fa-key"></i> password</label>
+                    <input type="password" id="passwordInput" placeholder="••••••••" value="ai123">
+                </div>
+                <button class="login-btn" id="loginBtn"><i class="fas fa-arrow-right-to-bracket"></i> MEMU I CLICK</button>
+            </div>
+            <div id="loginMessage" class="login-message">
+                <i class="fas fa-info-circle"></i> demo: use any / click "click"
+            </div>
+        </div>
+
+        <!-- ***** 3. AFTER LOGIN : course, timetable, break, AI summary, logical games ***** -->
+        <div id="dashboardArea" class="dashboard">
+            <div class="grid-2col">
+                <!-- LEFT column: Course selection + Timetable + Break fix -->
+                <div class="left-panel">
+                    <div class="section-title">
+                        <i class="fas fa-book-open"></i> course & schedule
+                    </div>
+                    <!-- Course selection -->
+                    <div class="course-selector">
+                        <label><i class="fas fa-graduation-cap"></i> select your course</label>
+                        <select id="courseSelect">
+                            <option value="Machine Learning">📊 Machine Learning (ML)</option>
+                            <option value="Data Structures">🧱 Data Structures</option>
+                            <option value="Web Development">🌐 Web Development</option>
+                            <option value="Cognitive Science">🧠 Cognitive Science</option>
+                            <option value="AI Ethics">⚖️ AI Ethics</option>
+                        </select>
+                    </div>
+                    <!-- Time table preparation (dynamic) -->
+                    <div class="timetable-box">
+                        <div style="display: flex; justify-content: space-between;">
+                            <h4><i class="fas fa-calendar-alt"></i> today's timetable</h4>
+                            <span id="courseDisplayTag" style="background:#ffb082; padding:6px 14px; border-radius: 40px; color: black; font-weight: 600;">ML</span>
+                        </div>
+                        <div id="timetableRender">
+                            <!-- js will fill -->
+                        </div>
+                        <p style="margin-top: 12px; color:#8f5e42;"><i class="fas fa-clock"></i> prepared by madhi ai</p>
+                    </div>
+
+                    <!-- break ki time ku fix chesukoney la undali -->
+                    <div class="break-fix">
+                        <h4><i class="fas fa-mug-saucer"></i> break time • fix your rest</h4>
+                        <div class="break-controls">
+                            <button class="break-btn" id="fixBreakBtn"><i class="fas fa-bell"></i> fix break now</button>
+                            <span class="break-display" id="breakTimeDisplay">⏰ 16:00 - 16:20</span>
+                        </div>
+                        <p style="font-size:0.85rem; margin-top: 8px; color: #325a39;"><i class="fas fa-check-circle"></i> break fixed — 20 min power pause</p>
+                    </div>
+                </div>
+
+                <!-- RIGHT column: logical games & AI summary + long lesson simplified -->
+                <div class="right-panel">
+                    <div class="section-title">
+                        <i class="fas fa-robot"></i> ai explain • smart summary
+                    </div>
+                    <!-- AI summarizer + long lesson simple chesi explain -->
+                    <div class="ai-summary-block">
+                        <div class="summary-header">
+                            <i class="fas fa-file-lines"></i> long lesson? paste here
+                        </div>
+                        <textarea id="lessonInput" rows="3" placeholder="Paste your long lesson paragraph... Madhi AI will summarise and explain easily...">Neural networks consist of layers of interconnected nodes. Each node applies weights, bias, and activation. Backpropagation adjusts weights. Deep learning uses many hidden layers.</textarea>
+                        <button id="summarizeBtn" class="summarize-btn"><i class="fas fa-wand-magic-sparkles"></i> simple summarise & explain</button>
+                        <div id="aiExplanationBox" class="ai-explanation">
+                            <i class="fas fa-lightbulb"></i> <strong>✨ AI easy explain:</strong> It's like a brain: layers learn patterns. weights adjust by mistakes. more layers = deeper learning.
+                        </div>
+                    </div>
+                    
+                    <!-- Logical games (simple interactive) -->
+                    <div class="logical-games">
+                        <h4 style="display:flex; gap:6px; color: #4f3a2b;"><i class="fas fa-puzzle-piece"></i> logical thinking games</h4>
+                        <div class="game-box">
+                            <span class="game-question">🧩 If 3×5=15, 4×6=24, then 7×8=?</span>
+                            <button id="gameBtn1"><i class="fas fa-light-emergency"></i> reveal</button>
+                            <span id="gameAnswer1" class="game-answer" style="background: #94795d;">?</span>
+                        </div>
+                        <div class="game-box">
+                            <span class="game-question">🔍 Which number is odd: 23, 44, 56, 68?</span>
+                            <button id="gameBtn2"><i class="fas fa-light-emergency"></i> reveal</button>
+                            <span id="gameAnswer2" class="game-answer" style="background: #94795d;">?</span>
+                        </div>
+                        <p style="font-size:0.85rem; margin-top: 6px;"><i class="fas fa-brain"></i> logical games sharp your mind</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-note">
+                <i class="fas fa-heart" style="color:#c44f1e;"></i>  AI — every click makes you smarter
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ---------- DOM elements ----------
+            const loginSection = document.getElementById('loginSection');
+            const dashboard = document.getElementById('dashboardArea');
+            const loginBtn = document.getElementById('loginBtn');
+            const username = document.getElementById('usernameInput');
+            const password = document.getElementById('passwordInput');
+            const loginMsg = document.getElementById('loginMessage');
+
+            // dashboard components
+            const courseSelect = document.getElementById('courseSelect');
+            const courseDisplayTag = document.getElementById('courseDisplayTag');
+            const timetableRender = document.getElementById('timetableRender');
+            const fixBreakBtn = document.getElementById('fixBreakBtn');
+            const breakTimeDisplay = document.getElementById('breakTimeDisplay');
+            const summarizeBtn = document.getElementById('summarizeBtn');
+            const lessonInput = document.getElementById('lessonInput');
+            const aiExplanationBox = document.getElementById('aiExplanationBox');
+            const gameBtn1 = document.getElementById('gameBtn1');
+            const gameAnswer1 = document.getElementById('gameAnswer1');
+            const gameBtn2 = document.getElementById('gameBtn2');
+            const gameAnswer2 = document.getElementById('gameAnswer2');
+
+            // ---------- FAKE LOGIN: memu i click ----------
+            function handleLogin(e) {
+                e.preventDefault();
+                // No strict validation – just demo. if fields not empty, login success.
+                let user = username.value.trim();
+                let pass = password.value.trim();
+                if (user === "" || pass === "") {
+                    loginMsg.innerHTML = '<i class="fas fa-exclamation-triangle"></i> please enter email and password!';
+                    loginMsg.style.color = '#c0392b';
+                    return;
+                } else {
+                    loginMsg.innerHTML = '<i class="fas fa-check-circle"></i> login successful! welcome madhi.';
+                    loginMsg.style.color = '#1f5e3a';
+                }
+                // hide login section, show dashboard
+                loginSection.style.display = 'none';
+                dashboard.style.display = 'block';
+
+                // initialise timetable and break based on default course
+                updateTimetable(courseSelect.value);
+            }
+
+            loginBtn.addEventListener('click', handleLogin);
+
+            // ---------- COURSE SELECTION -> update timetable ----------
+            function updateTimetable(course) {
+                // mapping course to timetable preview
+                let timetableHTML = '';
+                let courseShort = '';
+                if (course.includes('Machine') || course.includes('ML')) {
+                    timetableHTML = `<div class="timetable-item"><span><i class="fas fa-chart-line"></i> 09:30–11:00</span><span>Supervised learning</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-chart-line"></i> 11:15–12:45</span><span>Neural networks intro</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-coffee"></i> 12:45–13:45</span><span>lunch</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-flask"></i> 14:00–15:30</span><span>model evaluation</span></div>`;
+                    courseShort = 'ML';
+                } else if (course.includes('Data Structures')) {
+                    timetableHTML = `<div class="timetable-item"><span><i class="fas fa-sitemap"></i> 08:30–10:00</span><span>Arrays & Linked lists</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-sitemap"></i> 10:15–11:45</span><span>Trees & Graphs</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-utensils"></i> 12:00–13:00</span><span>break</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-code"></i> 13:30–15:00</span><span>Sorting algorithms</span></div>`;
+                    courseShort = 'DSA';
+                } else if (course.includes('Web')) {
+                    timetableHTML = `<div class="timetable-item"><span><i class="fab fa-html5"></i> 10:00–11:30</span><span>HTML/CSS responsive</span></div>
+                                    <div class="timetable-item"><span><i class="fab fa-js"></i> 11:45–13:15</span><span>JavaScript DOM</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-mug-hot"></i> 13:15–14:15</span><span>break</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-database"></i> 14:30–16:00</span><span>backend intro</span></div>`;
+                    courseShort = 'WEB';
+                } else if (course.includes('Cognitive')) {
+                    timetableHTML = `<div class="timetable-item"><span><i class="fas fa-microchip"></i> 09:00–10:30</span><span>perception & memory</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-microchip"></i> 10:45–12:15</span><span>mental models</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-apple-alt"></i> 12:30–13:30</span><span>recharge</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-psychology"></i> 13:45–15:15</span><span>cognitive biases</span></div>`;
+                    courseShort = 'COGSCI';
+                } else {
+                    timetableHTML = `<div class="timetable-item"><span><i class="fas fa-balance-scale"></i> 11:00–12:30</span><span>fairness in AI</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-balance-scale"></i> 13:00–14:30</span><span>accountability</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-coffee"></i> 14:30–15:00</span><span>break</span></div>
+                                    <div class="timetable-item"><span><i class="fas fa-users"></i> 15:00–16:30</span><span>privacy preserving</span></div>`;
+                    courseShort = 'ETHICS';
+                }
+                timetableRender.innerHTML = timetableHTML;
+                courseDisplayTag.innerText = courseShort;
+            }
+
+            // listen to course change
+            courseSelect.addEventListener('change', function(e) {
+                updateTimetable(e.target.value);
+            });
+
+            // ---------- BREAK KI TIME KU FIX CHESUKONEY LA UNDALI ----------
+            function fixBreakHandler() {
+                // set a fixed break time – 20 min slot
+                const now = new Date();
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                // round to next 20min block: 
+                let remainder = minutes % 20;
+                let startMinute = minutes + (20 - remainder);
+                if (startMinute >= 60) { hours += 1; startMinute -= 60; }
+                let endHour = hours;
+                let endMinute = startMinute + 20;
+                if (endMinute >= 60) { endHour += 1; endMinute -= 60; }
+                
+                const formatTime = (h, m) => `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}`;
+                const breakStr = `⏰ break fixed: ${formatTime(hours, startMinute)} – ${formatTime(endHour, endMinute)}`;
+                breakTimeDisplay.innerHTML = `<i class="fas fa-mug-saucer"></i> ${breakStr.replace('break fixed:','')}`;
+                // also store extra feedback
+            }
+            fixBreakBtn.addEventListener('click', fixBreakHandler);
+            // set default break on load (but dashboard hidden initially)
+            // we call it when dashboard shows
+            window.addEventListener('load', function() {
+                // pre-set break for demo
+                breakTimeDisplay.innerHTML = '⏰ 16:00 - 16:20';
+            });
+
+            // ---------- AI SUMMARISER: long lesson simple summarise + easy explain ----------
+            function aiSummarize() {
+                let longText = lessonInput.value.trim();
+                if (longText === '') {
+                    aiExplanationBox.innerHTML = '<i class="fas fa-exclamation"></i> paste a lesson, i will simplify!';
+                    return;
+                }
+                // extremely simple AI logic (rule-based summariser)
+                let sentences = longText.split(/[.!?]+/).filter(s => s.trim().length > 0);
+                let summary = '';
+                if (sentences.length > 2) {
+                    summary = sentences.slice(0,2).join('. ') + '.';
+                } else {
+                    summary = longText.substring(0, 90) + '...';
+                }
+                // generate easy explanation
+                let easyExplanation = '';
+                const lower = longText.toLowerCase();
+                if (lower.includes('neural') || lower.includes('network') || lower.includes('deep')) {
+                    easyExplanation = ' AI says: neural network = nodes that adjust like trial & error. more data → smarter.';
+                } else if (lower.includes('data') || lower.includes('structure')) {
+                    easyExplanation = '🗂️ arrays, trees: organised storage. like cupboard with labeled shelves.';
+                } else if (lower.includes('web') || lower.includes('html') || lower.includes('css')) {
+                    easyExplanation = '🌐 HTML is skeleton, CSS is dress. JavaScript makes it move.';
+                } else if (lower.includes('ethic') || lower.includes('bias')) {
+                    easyExplanation = '⚖️ fairness: AI should not be racist/sexist. we need rules.';
+                } else {
+                    easyExplanation = '✨ simplified: ' + summary.split(' ').slice(0, 12).join(' ') + '... (main idea)';
+                }
+
+                aiExplanationBox.innerHTML = `<i class="fas fa-robot"></i> <strong>📌 summary:</strong> ${summary} <br><br> 
+                                              <i class="fas fa-lightbulb"></i> <strong>🧡  easy explain:</strong> ${easyExplanation}`;
+            }
+
+            summarizeBtn.addEventListener('click', aiSummarize);
+
+            // ---------- LOGICAL GAMES reveal answers ----------
+            gameBtn1.addEventListener('click', function() {
+                gameAnswer1.innerText = '56';
+                gameAnswer1.style.background = '#4e8d7b';
+            });
+            gameBtn2.addEventListener('click', function() {
+                gameAnswer2.innerText = '23 (odd)';
+                gameAnswer2.style.background = '#4e8d7b';
+            });
+
+            // initial dashboard hidden; login visible.
+            dashboard.style.display = 'none';
+
+            // additional: if someone wants to see demo directly, we keep login.
+            // also initialise timetable on first login (call from login)
+            // pre-fill break text.
+        })();
+    </script>
+
+    <!-- small additional manual fix: break default display -->
+    <script>
+        (function secondPass() {
+            // ensure break display friendly
+            const breakDisp = document.getElementById('breakTimeDisplay');
+            if (breakDpi){} // just safe
+        })();
+    </script>
+    <!-- ensure break shows default -->
+    <script>
+        window.onload = function() {
+            // set default break if exists
+            let breakEl = document.getElementById('breakTimeDisplay');
+            if (breakEl) breakEl.innerHTML = '⏰ 16:00 - 16:20';
+            // course default timetable set later by login
+        }
+    </script>
+</body>
+</html>
